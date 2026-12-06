@@ -237,8 +237,12 @@
 
   function fullscreen() {
     const d = document, el = d.documentElement;
-    if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    else (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+    try {
+      const r = (d.fullscreenElement || d.webkitFullscreenElement)
+        ? (d.exitFullscreen || d.webkitExitFullscreen).call(d)
+        : (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+      if (r && r.catch) r.catch(() => toast('Fullscreen is not available here'));
+    } catch (e) { toast('Fullscreen is not available here'); }
   }
 
   // ---------------------------------------------------------------- start
