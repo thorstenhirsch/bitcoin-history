@@ -231,6 +231,20 @@ body.details-open #details { transform: none; }
 .f-stats .f-k { margin: 0 0 2px; font-size: 12px; }
 .f-stats span:not(.f-k) { font-family: var(--mono); color: #fff; }
 
+/* next / previous chapter cards (finale) and intro links */
+.f-next { position: absolute; left: 1345px; top: 270px; width: 165px; height: 250px; padding: 18px 16px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink);
+  background: linear-gradient(160deg, rgba(98,126,234,.28), rgba(14,14,30,.85) 75%); border: 2px solid #8c9cff; box-shadow: 0 0 40px -12px #8c9cff; cursor: pointer; transition: transform .25s, box-shadow .3s, border-color .3s; }
+.f-next:hover, .f-next:focus-visible { transform: translateY(-4px) scale(1.03); box-shadow: 0 0 60px -6px #8c9cff; outline: none; }
+.fn-k { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #aab6ff; }
+.fn-t { font-size: 22px; line-height: 1.15; font-weight: 700; color: #fff; }
+.fn-y { font-family: var(--mono); font-size: 14px; color: var(--dim); }
+.fn-go { margin-top: auto; font-weight: 500; font-size: 16px; color: #c3cbff; }
+.f-next.soon { cursor: default; border-style: dashed; border-color: rgba(255,255,255,.3); background: rgba(14,14,30,.6); box-shadow: none; }
+.f-next.soon:hover { transform: none; box-shadow: none; }
+.f-next.soon .fn-go { color: var(--dim); }
+.intro-episode { display: inline-block; margin-top: 14px; color: var(--dim); font-size: 15px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+.intro-episode:hover { color: #fff; border-color: #fff; }
+
 /* ------------------------------------------------- portrait (phones upright) */
 body.portrait #stage { width: 900px; height: 1600px; }
 body.portrait #yearbox { left: 60px; top: 70px; }

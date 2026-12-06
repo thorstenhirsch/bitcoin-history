@@ -55,7 +55,7 @@
   const marks = SC.map((s, k) => {
     const b = document.createElement('button');
     b.className = 'tl-seg' + (s.finale ? ' fin' : ''); b.setAttribute('role', 'listitem');
-    b.innerHTML = `<span class="tl-fill"></span><span class="tl-tip"><b>${s.finale ? '∞' : (s.era ? s.year + ' ' + s.era : s.year)}</b> ${s.title}</span>`;
+    b.innerHTML = `<span class="tl-fill"></span><span class="tl-tip"><b>${s.finale ? (s.flash || '∞') : (s.era ? s.year + ' ' + s.era : s.year)}</b> ${s.title}</span>`;
     b.setAttribute('aria-label', `${s.year} ${s.title}`);
     b.addEventListener('click', () => go(k));
     tl.appendChild(b);
@@ -148,13 +148,13 @@
 
   function flashChapter(s) {
     const f = $('chapterflash');
-    f.textContent = s.finale ? '∞' : (s.era ? s.year + ' ' + s.era : s.year);
+    f.textContent = s.finale ? (s.flash || '∞') : (s.era ? s.year + ' ' + s.era : s.year);
     f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
   }
 
   // ------------------------------------------------------------ details
   function fillDetails(s) {
-    $('dYear').textContent = s.finale ? 'Since 2009' : (s.era ? s.year + ' ' + s.era : s.year);
+    $('dYear').textContent = s.yearLabel || (s.finale ? 'Since 2009' : (s.era ? s.year + ' ' + s.era : s.year));
     $('dDate').textContent = s.date;
     $('dTitle').textContent = s.title;
     $('dWho').textContent = s.who;
@@ -272,7 +272,7 @@
 
   window.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (!P.started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(false); } return; }
+    if (!P.started) { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a,button')) { e.preventDefault(); begin(false); } return; }
     switch (e.key) {
       case ' ': case 'k': case 'K': e.preventDefault(); togglePlay(); break;
       case 'ArrowRight': case 'PageDown': e.preventDefault(); next(); break;
@@ -295,15 +295,16 @@
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? next : prev)();
     sx = null;
   });
-  $('viewport').addEventListener('click', () => { if (P.started) togglePlay(); });
+  // links and buttons inside the stage (e.g. the next-chapter card) must not toggle playback
+  $('viewport').addEventListener('click', e => { if (P.started && !e.target.closest('a,button')) togglePlay(); });
 
   document.addEventListener('visibilitychange', () => { if (!document.hidden && window.Audio8) Audio8.resume(); });
 
   // boot
   BG.init($('bg'));
-  BG.setColors('#f7931a', '#5a6cff');
+  BG.setColors(SC[0].accent, SC[0].accent2);
   fit();
-  setYear(1976);
+  setYear(SC[0].year, SC[0].era);
   requestAnimationFrame(frame);
   window.Player = P;
   window.__go = go;

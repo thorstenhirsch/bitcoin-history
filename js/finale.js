@@ -49,6 +49,12 @@
           <div class="f-sub" id="fSub">genesis</div>
         </div>
         <div class="f-chain"><div class="f-track" id="fTrack"></div></div>
+        <a class="f-next" href="forks/index.html" title="Episode 2: Forks &amp; the World Computer">
+          <span class="fn-k">next chapter</span>
+          <span class="fn-t">Forks &amp; the World Computer</span>
+          <span class="fn-y">2010 → 2022</span>
+          <span class="fn-go">Episode 2 →</span>
+        </a>
         <div class="f-miner">
           <div class="f-col">
             <div class="f-k">mining block</div><div class="f-v big" id="mH">#1</div>
