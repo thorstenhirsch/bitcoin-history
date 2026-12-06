@@ -179,6 +179,15 @@
       [0, 4, 7, 12].forEach((iv, i) => this.pluck(midi(base + iv), 0.07, t + i * 0.07));
     },
 
+    blip() {
+      if (!this.ctx || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      if (this._lastBlip && now - this._lastBlip < 0.12) return;
+      this._lastBlip = now;
+      const pool = (this.current ? this.current.pad : [69, 72, 76]).map(n => n + 24);
+      this.pluck(midi(pool[Math.floor(Math.random() * pool.length)]), 0.035);
+    },
+
     thump() {
       const ctx = this.ctx; if (!ctx || ctx.state !== 'running') return;
       const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();

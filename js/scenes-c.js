@@ -133,7 +133,7 @@
           const amt = 1 + (k % 4);
           set(tx, { text: `A → B : ${amt}`, opacity: Math.min(1, f * 5) * (f < 0.8 ? 1 : (1 - f) * 5) });
           set(ripple, { r: f * 200, opacity: (1 - f) * 0.8 });
-          let a = 12, b = 5; for (let j = 0; j < k; j++) { a -= 1 + (j % 4); b += 1 + (j % 4); }
+          let a = 12, b = 5; for (let j = 0; j < k % 4; j++) { a -= 1 + (j % 4); b += 1 + (j % 4); }
           const done = f > 0.35;
           nodes.forEach((n, i) => {
             const upd = done && f > 0.35 + i * 0.04;
@@ -144,7 +144,7 @@
           if (a < 0) { /* keep numbers sane over long pauses */ }
         }
         // bit gold chain
-        const per = 1.6, cycle = per * bars.length + 2;
+        const per = 1.2, cycle = per * bars.length + 4;
         const tt = t < 1 ? -1 : (t - 1) % cycle;
         bars.forEach((b, i) => {
           const p = seg(tt, i * per + 0.9, 0.5);
@@ -456,19 +456,19 @@
       const links = el('g', null, svg);
       const page = el('g', null, svg);
       el('rect', { x: -150, y: -210, width: 300, height: 420, rx: 4, fill: '#fbfaf6' }, page);
-      el('text', { y: -170, 'text-anchor': 'middle', class: 'serif', 'font-size': 17, 'font-weight': 700, fill: '#111', text: 'Bitcoin: A Peer-to-Peer' }, page);
-      el('text', { y: -148, 'text-anchor': 'middle', class: 'serif', 'font-size': 17, 'font-weight': 700, fill: '#111', text: 'Electronic Cash System' }, page);
-      el('text', { y: -122, 'text-anchor': 'middle', class: 'serif', 'font-size': 12, fill: '#333', text: 'Satoshi Nakamoto' }, page);
-      el('text', { y: -106, 'text-anchor': 'middle', class: 'serif', 'font-size': 10, fill: '#555', text: 'www.bitcoin.org' }, page);
-      el('text', { x: -126, y: -82, class: 'serif', 'font-size': 10, 'font-weight': 700, fill: '#111', text: 'Abstract.' }, page);
+      el('text', { y: -170, 'text-anchor': 'middle', class: 'paper', 'font-size': 17, 'font-weight': 700, fill: '#111', text: 'Bitcoin: A Peer-to-Peer' }, page);
+      el('text', { y: -148, 'text-anchor': 'middle', class: 'paper', 'font-size': 17, 'font-weight': 700, fill: '#111', text: 'Electronic Cash System' }, page);
+      el('text', { y: -122, 'text-anchor': 'middle', class: 'paper', 'font-size': 12, fill: '#333', text: 'Satoshi Nakamoto' }, page);
+      el('text', { y: -106, 'text-anchor': 'middle', class: 'paper', 'font-size': 10, fill: '#555', text: 'www.bitcoin.org' }, page);
+      el('text', { x: -126, y: -82, class: 'paper', 'font-size': 10, 'font-weight': 700, fill: '#111', text: 'Abstract.' }, page);
       const abs = [];
       for (let i = 0; i < 6; i++) abs.push(el('rect', { x: -126, y: -74 + i * 10, width: i === 5 ? 140 : 252, height: 4, fill: '#999' }, page));
       const secs = ['1. Introduction', '2. Transactions', '3. Timestamp Server', '4. Proof-of-Work', '5. Network', '6. Incentive', '7. Reclaiming Disk Space', '8. Simplified Payment Verification', '9. Combining and Splitting Value', '10. Privacy', '11. Calculations', '12. Conclusion'];
-      const secN = secs.map((s, i) => el('text', { x: -126, y: 0 + i * 16, class: 'serif', 'font-size': 11.5, fill: '#222', text: s }, page));
+      const secN = secs.map((s, i) => el('text', { x: -126, y: 0 + i * 16, class: 'paper', 'font-size': 11.5, fill: '#222', text: s }, page));
       const glow = el('circle', { r: 120, fill: A, opacity: 0, filter: 'url(#softglow)' }, svg);
       const btc = el('g', null, svg);
       el('circle', { r: 90, fill: A }, btc);
-      el('text', { y: 38, 'text-anchor': 'middle', 'font-size': 120, 'font-weight': 700, fill: '#fff', class: 'lbl', transform: 'rotate(14)', text: '₿' }, btc);
+      el('text', { y: 42, 'text-anchor': 'middle', 'font-size': 130, 'font-weight': 700, fill: '#fff', transform: 'rotate(14)', text: '₿' }, btc);
       const B = badges.map(([y, n, c], i) => {
         const a = -Math.PI / 2 + (i / badges.length) * Math.PI * 2;
         const x = C[0] + Math.cos(a) * 360, yy = C[1] + Math.sin(a) * 270;

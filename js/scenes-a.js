@@ -89,8 +89,7 @@
     ],
     art(svg, api) {
       const Y = '#f7d64a', R = '#ef4b67', B = '#3d8bff', O = '#f28c38', G = '#5fc46a', F = '#b07a4e';
-      el('rect', { x: 0, y: 330, width: 900, height: 70, fill: '#ffffff', opacity: 0.035 }, svg);
-      const chan = K.label(svg, 450, 322, 'public channel — everyone can see', 'lbl dim');
+      const chan = K.label(svg, 450, 300, 'public channel — everyone can see', 'lbl dim');
       const alice = K.person(svg, '#ff7a90', 'Alice'); K.tr(alice, 90, 190);
       const bob = K.person(svg, '#4fb4ff', 'Bob'); K.tr(bob, 810, 190);
       const eve = K.person(svg, '#9b8cff', 'Eve', { eye: true }); K.tr(eve, 450, 520);
@@ -104,7 +103,7 @@
       const aFinal = blob(G), bFinal = blob(O);
       const eveL = K.label(svg, 450, 650, 'sees both mixes — but cannot un-mix them', 'lbl dim');
       const shared = K.label(svg, 450, 470, '= same shared secret ✓', 'lbl accent');
-      const math = K.label(svg, 450, 290, '', 'mono small dim');
+      const math = K.label(svg, 450, 168, '', 'mono small dim');
       const P = { aS: [90, 360], bS: [810, 360], aPot: [290, 190], bPot: [610, 190], aF: [290, 470], bF: [610, 470] };
 
       return t => {
@@ -127,7 +126,7 @@
         const [bx, by] = K.qb(P.bPot[0], P.bPot[1], 450, 420, P.aF[0], P.aF[1], s);
         K.tr(aPot, t > 4.6 ? ax : (t > 1.2 ? lerp(450, P.aPot[0], c) : 450), t > 4.6 ? ay : (t > 1.2 ? lerp(100, P.aPot[1], c) : 100), 1);
         K.tr(bPot, t > 4.6 ? bx : (t > 1.2 ? lerp(450, P.bPot[0], c) : 450), t > 4.6 ? by : (t > 1.2 ? lerp(100, P.bPot[1], c) : 100), 1);
-        K.op(eveL, win(t, 5.2, 11.5)); K.op(chan, 0.4 + 0.6 * win(t, 4.4, 7.2));
+        K.op(eveL, win(t, 5.2, 11.5)); K.op(chan, win(t, 4.4, 7.2));
         set(math, { text: s > 0 && s < 1 ? 'Alice sends  gᵃ mod p      Bob sends  gᵇ mod p' : '' });
         K.op(math, win(t, 4.7, 6.9));
         // final mixing
@@ -169,8 +168,8 @@
       const bob = K.person(svg, '#4fb4ff', 'Bob'); K.tr(bob, 790, 330);
       const alice = K.person(svg, '#ff7a90', 'Alice'); K.tr(alice, 100, 330);
       const pkey = K.key(svg, A2); const pkL = K.label(svg, 790, 260, 'private key', 'lbl small accent2');
-      const locks = [[230, 90], [360, 70], [490, 95], [300, 175], [430, 170], [560, 160]].map(([x, y], i) => ({ x, y, l: K.padlock(svg, A) }));
-      const pubL = K.label(svg, 400, 230, 'public key = open padlocks, free for anyone', 'lbl dim');
+      const locks = [[230, 130], [360, 110], [490, 135], [300, 215], [430, 210], [560, 200]].map(([x, y], i) => ({ x, y, l: K.padlock(svg, A) }));
+      const pubL = K.label(svg, 400, 272, 'public key = open padlocks, free for anyone', 'lbl dim');
       // treasure box
       const box = el('g', null, svg);
       el('rect', { x: -60, y: -34, width: 120, height: 68, rx: 8, fill: '#6b4a2e' }, box);
@@ -232,7 +231,7 @@
 
   // ----------------------------------------------------------------------
   S.push({
-    id: 'merkle', year: 1979, date: '1979',
+    id: 'merkle', year: 1979, date: 'PhD thesis & patent · 1979',
     title: 'Merkle Trees', who: 'Ralph Merkle · Stanford',
     accent: '#7ee081', accent2: '#ffd166', mood: 'calm',
     lines: [
@@ -315,16 +314,16 @@
     ],
     art(svg, api) {
       const A = this.accent, A2 = this.accent2;
-      const user = K.person(svg, '#ff7a90', 'You'); K.tr(user, 90, 290);
-      const bank = K.bank(svg, '#5a6ea8', 190); K.tr(bank, 700, 200);
-      K.label(svg, 700, 330, 'BANK', 'lbl wide');
+      const user = K.person(svg, '#ff7a90', 'You'); K.tr(user, 90, 360);
+      const bank = K.bank(svg, '#5a6ea8', 220); K.tr(bank, 680, 170);
+      K.label(svg, 680, 300, 'BANK', 'lbl wide');
       const shop = el('g', null, svg);
       el('path', { d: 'M-70,-20 H70 V60 H-70 Z', fill: '#3a3f63' }, shop);
       el('path', { d: 'M-80,-20 L-60,-55 H60 L80,-20 Z', fill: A }, shop);
       for (let i = 0; i < 4; i++) el('path', { d: `M${-60 + i * 40},-55 h20 l-6,35 h-20 z`, fill: '#fff', opacity: 0.25 }, shop);
       el('rect', { x: -22, y: 10, width: 44, height: 50, fill: '#1c2040' }, shop);
       K.label(shop, 0, 92, 'Shop', 'lbl');
-      K.tr(shop, 780, 540);
+      K.tr(shop, 790, 540);
       const note = el('g', null, svg);
       el('rect', { x: -70, y: -40, width: 140, height: 80, rx: 6, fill: '#d8f5e2' }, note);
       el('rect', { x: -62, y: -32, width: 124, height: 64, rx: 4, fill: 'none', stroke: '#2f8a57', 'stroke-width': 2 }, note);
@@ -343,29 +342,29 @@
       el('rect', { x: -32, y: -24, width: 64, height: 22, rx: 4, fill: '#ff5f7a' }, stamp);
       const steps = ['1 · Hide the coin in a carbon-lined envelope', '2 · The bank signs — blindly', '3 · Unwrap: the signature is on the coin', '4 · Spend it: valid, yet untraceable'];
       const stepT = [0.8, 4.4, 8.0, 10.6];
-      const stepL = K.label(svg, 450, 650, '', 'lbl accent');
-      const verify = el('path', { d: 'M780,470 Q760,380 720,330', stroke: A2, 'stroke-width': 3, 'stroke-dasharray': '6 8', fill: 'none' }, svg);
-      const vL = K.label(svg, 830, 420, 'valid ✓  ·  who? unknown', 'lbl small accent2', 'middle');
+      const stepL = K.label(svg, 330, 640, '', 'lbl accent');
+      const verify = el('path', { d: 'M800,470 Q820,380 760,310', stroke: A2, 'stroke-width': 3, 'stroke-dasharray': '6 8', fill: 'none' }, svg);
+      const vL = K.label(svg, 700, 440, 'valid ✓  ·  who? unknown', 'lbl small accent2', 'end');
 
       return t => {
         let si = 0; stepT.forEach((s, i) => { if (t >= s) si = i; }); set(stepL, { text: steps[si] }); K.op(stepL, seg(t, 0.8, 0.5));
         // note appears and slides into envelope
-        const home = [250, 300];
+        const home = [260, 380];
         const go = seg(t, 2.8, 1.4), back = seg(t, 6.3, 1.4);
-        const ex = home[0] + (go - back) * (560 - home[0]);
-        const ey = home[1] + (go - back) * (330 - home[1]);
+        const ex = home[0] + (go - back) * (600 - home[0]);
+        const ey = home[1] + (go - back) * (400 - home[1]);
         K.pop(env.g, ex, ey, seg(t, 1.4, 0.5));
         const inEnv = seg(t, 1.8, 0.7), out = seg(t, 8.2, 0.8), spend = seg(t, 9.6, 1.4);
         env.setFlap(t < 7.9 ? 1 - seg(t, 2.3, 0.3) : seg(t, 7.9, 0.4));
         K.op(carbon, win(t, 1.5, 3.2));
-        let nx = home[0], ny = lerp(170, home[1], inEnv), ns = lerp(1, 0.85, inEnv);
+        let nx = home[0], ny = lerp(240, home[1], inEnv), ns = lerp(1, 0.85, inEnv);
         if (t > 8.2) { nx = home[0]; ny = home[1] - out * 140; ns = 0.85 + out * 0.15; }
-        if (t > 9.6) { nx = lerp(home[0], 780, spend); ny = lerp(160, 470, spend); ns = 1 - spend * 0.4; }
+        if (t > 9.6) { nx = lerp(home[0], 790, spend); ny = lerp(240, 470, spend); ns = 1 - spend * 0.4; }
         K.tr(note, nx, ny, ns);
         K.op(note, t < 0.6 ? seg(t, 0.4, 0.4) : (t > 2.5 && t < 8.2) ? 0 : 1);
         // stamping
         const sd = seg(t, 4.6, 0.4, ease.in) - seg(t, 5.2, 0.5);
-        K.tr(stamp, 560, lerp(120, 300, sd)); K.op(stamp, win(t, 4.3, 6.0));
+        K.tr(stamp, 600, lerp(230, 380, sd)); K.op(stamp, win(t, 4.3, 6.0));
         if (t > 5.0 && !this._st) { this._st = 1; api.sfx('thump'); }
         K.op(envSig, t > 5.0 && t < 8.2 ? 1 : 0);
         K.op(sig, t > 8.2 ? 1 : 0);

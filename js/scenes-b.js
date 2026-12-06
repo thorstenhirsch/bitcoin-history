@@ -125,7 +125,7 @@
         el('text', { x: mx, y: 640, 'text-anchor': 'middle', class: 'lbl small', text: l }, g);
         return g;
       });
-      const spof = K.label(svg, 450, 60, 'one company \u00b7 one server \u00b7 one point of failure', 'lbl accent2');
+      const spof = K.label(svg, 450, 40, 'one company \u00b7 one server \u00b7 one point of failure', 'lbl accent2');
 
       return t => {
         const dead = seg(t, 9.0, 1.2);
@@ -134,8 +134,9 @@
         const sc = t < 9 ? Math.abs(Math.cos(spin)) : lerp(Math.abs(Math.cos(9 * 2.2)), 1, dead);
         coin.setAttribute('transform', `scale(${Math.max(0.04, sc).toFixed(3)},1)`);
         void sx;
-        K.pop(coinG, 450, 250 + 8 * Math.sin(t * 1.5) * (1 - dead), seg(t, 0.3, 0.8));
-        coin.setAttribute('filter', dead > 0 ? `grayscale(${dead})` : 'url(#glow)');
+        K.pop(coinG, 450, 185 + 8 * Math.sin(t * 1.5) * (1 - dead), seg(t, 0.3, 0.8));
+        coin.setAttribute('filter', dead > 0 ? '' : 'url(#glow)');
+        coin.style.filter = dead > 0 ? `grayscale(${dead.toFixed(2)})` : '';
         face.setAttribute('opacity', 1 - dead * 0.6);
         crack.setAttribute('opacity', dead);
         mN.forEach((g, i) => K.op(g, 0.15 + 0.85 * seg(t, [1.2, 3.5, 5.6, 8.8][i], 0.6)));
@@ -163,7 +164,7 @@
     ],
     art(svg, api) {
       const A = this.accent, A2 = this.accent2;
-      const N = 5, X = i => 90 + i * 180, Yd = 210;
+      const N = 5, X = i => 90 + i * 180, Yd = 230;
       const hashes = []; let prev = '0000';
       for (let i = 0; i < N; i++) { const h = U.sha256('doc' + i + prev); hashes.push(h); prev = h; }
       const fakeHashes = []; prev = hashes[0];
@@ -181,7 +182,7 @@
           links.push(lg);
         }
       }
-      const tamper = K.label(svg, X(1), 100, 'edited!', 'lbl accent2');
+      const tamper = K.label(svg, X(1), 140, 'edited!', 'lbl accent2');
       // newspaper
       const np = el('g', null, svg);
       el('rect', { x: 0, y: 0, width: 300, height: 220, fill: '#e8e2d2', rx: 2 }, np);
@@ -192,8 +193,10 @@
       el('rect', { x: 18, y: 150, width: 264, height: 52, fill: '#fff', stroke: '#222' }, np);
       el('text', { x: 150, y: 170, 'text-anchor': 'middle', class: 'mono', 'font-size': 11, fill: '#222', text: 'HASH OF THE WEEK' }, np);
       el('text', { x: 150, y: 190, 'text-anchor': 'middle', class: 'mono', 'font-size': 12, fill: '#0a6b3a', text: hashes[N - 1].slice(0, 32) }, np);
-      const npL = K.label(svg, 220, 620, 'Since 1995, a hash of the chain is printed in a newspaper every week', 'lbl small', 'middle');
-      const lead = K.label(svg, 450, 440, 'each record carries the fingerprint of the one before', 'lbl dim');
+      const npL = el('g', null, svg);
+      K.label(npL, 220, 520, 'Since 1995, a hash of the chain', 'lbl small');
+      K.label(npL, 220, 546, 'is printed in a newspaper every week', 'lbl small');
+      const lead = K.label(svg, 450, 385, 'each record carries the fingerprint of the one before', 'lbl dim');
 
       return t => {
         docs.forEach((g, i) => {
@@ -210,7 +213,7 @@
         links.forEach((g, i) => g.querySelectorAll('ellipse').forEach(e => e.setAttribute('stroke', broken(i + 1) ? A2 : A)));
         K.op(lead, win(t, 4.5, 9.2));
         K.op(tamper, seg(t, 9.4, 0.3));
-        K.pop(np, 520, 410, seg(t, 6.0, 0.7), -2);
+        K.pop(np, 480, 420, seg(t, 6.0, 0.7), -2);
         K.op(npL, seg(t, 6.6, 0.6));
         if (t > 9.4 && !this._b) { this._b = 1; api.sfx('thump'); }
       };
@@ -272,7 +275,7 @@
       for (let i = -2; i <= 2; i++) el('line', { x1: -Math.sqrt(120 * 120 - (i * 45) ** 2), x2: Math.sqrt(120 * 120 - (i * 45) ** 2), y1: i * 45, y2: i * 45, stroke: A, 'stroke-opacity': 0.35 }, globe);
       const dots = []; const gr = rng(5);
       for (let i = 0; i < 26; i++) { const a = gr() * Math.PI * 2, d = Math.sqrt(gr()) * 105; dots.push(el('circle', { cx: Math.cos(a) * d, cy: Math.sin(a) * d, r: 4, fill: A, filter: 'url(#glow)' }, globe)); }
-      K.tr(globe, 730, 330);
+      K.tr(globe, 730, 240);
       const fl = [floppy(), floppy(), floppy()];
       const stamp = el('g', null, svg);
       el('rect', { x: -150, y: -38, width: 300, height: 76, rx: 6, fill: 'none', stroke: A2, 'stroke-width': 6 }, stamp);
@@ -294,16 +297,16 @@
           set(n, { text: s.slice(0, Math.max(0, k)) }); cnt += Math.max(0, k);
         });
         if (cnt !== this._n) { if (cnt % 3 === 0) api.sfx('tick'); this._n = cnt; }
-        K.pop(globe, 730, 330, seg(t, 4.5, 0.8));
+        K.pop(globe, 730, 240, seg(t, 4.5, 0.8));
         fl.forEach((f, i) => {
           const p = seg(t, 5.0 + i * 0.5, 1.2);
-          const [x, y] = K.qb(280, 250, 520, 60, 690 + i * 30, 300 + i * 30, p);
+          const [x, y] = K.qb(280, 250, 520, 40, 690 + i * 30, 210 + i * 30, p);
           K.tr(f, x, y, lerp(1, 0.5, p), p * 180); K.op(f, p > 0 && p < 1 ? 1 : 0);
         });
         dots.forEach((d, i) => d.setAttribute('opacity', seg(t, 5.8 + i * 0.12, 0.3)));
-        K.tr(stamp, 730, 330, lerp(2.2, 1, seg(t, 8.6, 0.35, ease.in)), -14); K.op(stamp, seg(t, 8.6, 0.2) * (1 - seg(t, 11.6, 0.5) * 0.6));
+        K.tr(stamp, 730, 240, lerp(2.2, 1, seg(t, 8.6, 0.35, ease.in)), -14); K.op(stamp, seg(t, 8.6, 0.2) * (1 - seg(t, 11.6, 0.5) * 0.6));
         if (t > 8.95 && !this._s) { this._s = 1; api.sfx('thump'); }
-        K.pop(book, 730, 520, seg(t, 11.2, 0.7), -6); K.op(bookL, seg(t, 11.6, 0.5));
+        K.pop(book, 730, 500, seg(t, 11.2, 0.7), -6); K.op(bookL, seg(t, 11.6, 0.5));
       };
     },
     details: `
@@ -463,7 +466,9 @@
     ],
     art(svg, api) {
       const A = this.accent, A2 = this.accent2;
-      const bg = el('g', { opacity: 0.16 }, svg), r = rng(93);
+      const clip = el('clipPath', { id: 'mclip' }, svg.querySelector('defs'));
+      el('rect', { x: 0, y: 0, width: 900, height: 680 }, clip);
+      const bg = el('g', { opacity: 0.16, 'clip-path': 'url(#mclip)' }, svg), r = rng(93);
       const code = ['int main(void) {', '  key_t k = gen_key();', '  remail(msg, k);', '  cash_t c = blind(coin);', '  return sign(c, k);', '}', 'while (1) anonymize();', 'xor(buf, pad, n);', 'rsa_encrypt(&m, e, n);'];
       const cols = [];
       for (let i = 0; i < 9; i++) {
@@ -530,6 +535,7 @@
       el('rect', { x: 40, y: 60, width: 330, height: 560, rx: 22, fill: '#c0392b' }, vm);
       el('rect', { x: 40, y: 60, width: 330, height: 40, rx: 20, fill: '#e74c3c' }, vm);
       el('rect', { x: 66, y: 120, width: 200, height: 330, rx: 10, fill: '#0b1530', stroke: '#ffffff', 'stroke-opacity': 0.4, 'stroke-width': 3 }, vm);
+      el('rect', { x: 80, y: 490, width: 250, height: 80, rx: 10, fill: '#2a0d0a' }, vm);
       const cols = ['#4fd1ff', '#7ee081', '#ffd166', '#ff8fab'];
       const items = [];
       for (let r = 0; r < 4; r++) {
@@ -548,7 +554,6 @@
       el('rect', { x: 300, y: 200, width: 36, height: 60, rx: 6, fill: '#888' }, vm);
       el('rect', { x: 314, y: 208, width: 8, height: 44, rx: 3, fill: '#111' }, vm);
       for (let i = 0; i < 6; i++) el('circle', { cx: 300 + (i % 2) * 36, cy: 290 + Math.floor(i / 2) * 30, r: 10, fill: '#ddd' }, vm);
-      el('rect', { x: 80, y: 490, width: 250, height: 80, rx: 10, fill: '#2a0d0a' }, vm);
       const coin = K.coin(svg, 18, '#ffd166', '$');
       const can = items[9];
       // code panel

@@ -8,11 +8,18 @@
   const NS = 'http://www.w3.org/2000/svg';
 
   /** Create an SVG element with attributes, optionally appended to parent. */
+  // On <text>/<tspan>, fill and font settings go into inline style so the
+  // stylesheet's typographic classes cannot override them.
+  const STYLED = { fill: 'fill', 'font-size': 'fontSize', 'font-weight': 'fontWeight' };
+  const isText = n => n.tagName === 'text' || n.tagName === 'tspan';
   function el(tag, attrs, parent) {
     const n = document.createElementNS(NS, tag);
+    if (tag === 'text') n.setAttributeNS('http://www.w3.org/XML/1998/namespace', 'xml:space', 'preserve');
     if (attrs) for (const k in attrs) {
       if (k === 'text') n.textContent = attrs[k];
-      else if (attrs[k] !== undefined && attrs[k] !== null) n.setAttribute(k, attrs[k]);
+      else if (attrs[k] === undefined || attrs[k] === null) continue;
+      else if (STYLED[k] && isText(n)) n.style[STYLED[k]] = k === 'font-size' ? attrs[k] + 'px' : attrs[k];
+      else n.setAttribute(k, attrs[k]);
     }
     if (parent) parent.appendChild(n);
     return n;
@@ -21,6 +28,7 @@
   function set(n, attrs) {
     for (const k in attrs) {
       if (k === 'text') { if (n.textContent !== String(attrs[k])) n.textContent = attrs[k]; }
+      else if (STYLED[k] && isText(n)) n.style[STYLED[k]] = k === 'font-size' ? attrs[k] + 'px' : attrs[k];
       else n.setAttribute(k, attrs[k]);
     }
     return n;

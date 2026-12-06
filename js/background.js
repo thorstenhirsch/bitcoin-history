@@ -21,6 +21,7 @@
       this.w = window.innerWidth; this.h = window.innerHeight;
       this.canvas.width = this.w * this.dpr; this.canvas.height = this.h * this.dpr;
       this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      this.gs = Math.max(0.55, Math.min(1.2, Math.min(this.w, this.h) / 850));
     },
     spawn(anywhere) {
       const z = Math.random();
@@ -81,7 +82,7 @@
         const fl = 0.55 + 0.45 * Math.sin(t * 1.3 + p.flick);
         const a = (0.05 + 0.2 * p.z * p.z) * fl;
         ctx.fillStyle = p.z > 0.75 ? `rgba(${r | 0},${g | 0},${b | 0},${a})` : `rgba(${(r2 + 120) / 2 | 0},${(g2 + 140) / 2 | 0},${(b2 + 180) / 2 | 0},${a * 0.8})`;
-        ctx.font = `${(10 + 16 * p.z) | 0}px "JetBrains Mono", monospace`;
+        ctx.font = `${((10 + 16 * p.z) * this.gs) | 0}px "JetBrains Mono", monospace`;
         ctx.fillText(p.g, sx, sy);
       }
       // central warp flare
