@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Road to Genesis — Cypherpunks, Cryptography &amp; the Birth of Bitcoin</title>
+  <meta name="description" content="A cinematic journey through the history of cryptography, the cypherpunks and digital cash that led to Bitcoin, from 1976 to the genesis block in 2009.">
+  <meta name="theme-color" content="#05060d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f7931a'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='700' text-anchor='middle' fill='white' transform='rotate(14 32 32)'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <main id="viewport">
+    <div id="stage" aria-live="polite">
+      <div id="yearbox">
+        <div id="odo" class="odo" aria-hidden="true"></div>
+        <div id="date" class="date"></div>
+      </div>
+      <div id="textcol">
+        <div id="who" class="who"></div>
+        <h1 id="title" class="title"></h1>
+        <div id="caption" class="caption"></div>
+      </div>
+      <div id="artwrap"><svg id="art" viewBox="0 0 900 680" preserveAspectRatio="xMidYMid meet" role="img"></svg></div>
+      <div id="finale" hidden></div>
+      <div id="chapterflash"></div>
+    </div>
+  </main>
+
+  <div id="grain" aria-hidden="true"></div>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <!-- title screen -->
+  <section id="intro">
+    <div class="intro-inner">
+      <div class="intro-kicker">1976 &nbsp;→&nbsp; 2009</div>
+      <h1 class="intro-title">The Road to <span>Genesis</span></h1>
+      <p class="intro-sub">How cryptographers, cypherpunks and dreamers of digital cash<br>spent three decades building the pieces of Bitcoin.</p>
+      <div class="intro-buttons">
+        <button id="btnStart" class="btn primary">▶&nbsp; Begin the journey</button>
+        <button id="btnExplore" class="btn ghost">Explore at my own pace</button>
+      </div>
+      <p class="intro-hint">Best with sound · about 9 minutes · <kbd>Space</kbd> pause &amp; read more · <kbd>←</kbd><kbd>→</kbd> travel in time</p>
+      <a class="intro-episode" href="forks/index.html">Episode 2: Forks &amp; the World Computer (2010 → 2022) →</a>
+    </div>
+  </section>
+
+  <!-- player controls -->
+  <nav id="controls" aria-label="Player controls">
+    <button id="btnPrev" class="ctl" title="Previous chapter (←)" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button id="btnPlay" class="ctl play" title="Play / pause (Space)" aria-label="Play or pause"><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+    <button id="btnNext" class="ctl" title="Next chapter (→)" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <div id="timeline" role="list"></div>
+    <button id="btnInfo" class="ctl txt" title="Read more (I)" aria-label="Read more about this chapter"><svg viewBox="0 0 24 24"><path d="M11 10h2v8h-2zM11 6h2v2h-2z"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Read more</span></button>
+    <button id="btnMute" class="ctl" title="Sound on/off (M)" aria-label="Toggle sound"><svg class="i-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 9h4l5-4v14l-5-4H4z"/></svg><svg class="i-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button id="btnFull" class="ctl" title="Fullscreen (F)" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </nav>
+
+  <!-- read-more drawer -->
+  <aside id="details" aria-hidden="true">
+    <button id="btnClose" class="close" aria-label="Close and resume">×</button>
+    <div class="d-scroll">
+      <div class="d-meta"><span id="dYear"></span> · <span id="dDate"></span></div>
+      <h2 id="dTitle"></h2>
+      <div id="dWho" class="d-who"></div>
+      <div id="dBody" class="d-body"></div>
+      <div id="dLinks" class="d-links"></div>
+    </div>
+    <div class="d-nav">
+      <button id="dPrev" class="btn ghost small">← Earlier</button>
+      <button id="dPlay" class="btn primary small">▶ Resume film</button>
+      <button id="dNext" class="btn ghost small">Later →</button>
+    </div>
+  </aside>
+
+  <div id="toast"></div>
+
+  <script src="js/util.js"></script>
+  <script src="js/kit.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/scenes-a.js"></script>
+  <script src="js/scenes-b.js"></script>
+  <script src="js/scenes-c.js"></script>
+  <script src="js/finale.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>

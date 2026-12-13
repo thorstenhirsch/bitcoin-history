@@ -1,0 +1,33 @@
+/* =========================================================================
+   Episode 2 — Forks & the World Computer: small additions on top of the
+   shared style (../css/style.css). Same look, an Ethereum-violet finale.
+   ========================================================================= */
+body.ep2 .intro-title span { background: linear-gradient(100deg, #b9c4ff, #8c8cff 40%, #f7931a); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 30px rgba(120,130,255,.45)); }
+body.ep2 .btn.primary { background: linear-gradient(100deg, #b6a4ff, #7c86ff); color: #0c0a24; box-shadow: 0 10px 40px -10px rgba(124,134,255,.8); }
+body.ep2 .btn.primary:hover { box-shadow: 0 14px 50px -8px rgba(124,134,255,.95); }
+body.ep2 .tl-seg.fin { background: repeating-linear-gradient(90deg, rgba(140,140,255,.55) 0 4px, transparent 4px 7px); }
+
+/* ---- finale: the beacon chain, live ---- */
+body.ep2 .f-height { font-size: 86px; text-shadow: 0 0 40px rgba(124,134,255,.6); font-variant-numeric: tabular-nums; }
+body.ep2 .f-quote { left: 560px; width: 380px; top: 66px; font-size: 20px; }
+body.ep2 .f-chain::after { content: 'proposing\2026'; }
+body.ep2 #finale.found .f-chain::after { content: 'PROPOSED \2713'; }
+body.ep2 .f-block { background: linear-gradient(160deg, #1a1838, #0d0d1a 70%); box-shadow: 0 10px 40px -10px rgba(124,134,255,.5); }
+body.ep2 .f-block.missed { border-style: dashed; opacity: .55; background: rgba(14,14,26,.5); box-shadow: none; }
+body.ep2 .f-block.missed.in { opacity: .55; }
+body.ep2 .f-block.merge { background: linear-gradient(160deg, #2a1d44, #0d0d1a 70%); }
+body.ep2 .fb-hash b, body.ep2 .f-v b { text-shadow: 0 0 12px var(--accent); }
+.f-epoch { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; margin-top: 10px; }
+.f-epoch i { display: block; height: 22px; border-radius: 4px; background: rgba(255,255,255,.08); transition: background .6s, box-shadow .6s; }
+.f-epoch i.done { background: color-mix(in srgb, var(--accent) 70%, transparent); }
+.f-epoch i.miss { background: rgba(255,95,109,.55); }
+.f-epoch i.now { background: #fff; box-shadow: 0 0 14px var(--accent); animation: pulse 1.2s ease-in-out infinite; }
+.f-fin { margin-top: 12px; font-size: 15px; color: var(--dim); line-height: 1.5; }
+.f-fin b { color: #fff; font-family: var(--mono); font-weight: 400; }
+.f-nexts { position: absolute; left: 1345px; top: 270px; width: 165px; height: 250px; display: flex; flex-direction: column; gap: 10px; }
+.f-nexts .f-next { position: static; width: auto; height: auto; flex: 1; padding: 12px 14px; gap: 4px; }
+.f-nexts .fn-t { font-size: 17px; }
+.f-nexts .fn-go { font-size: 14px; }
+.f-nexts .f-next.back { background: linear-gradient(160deg, rgba(247,147,26,.25), rgba(14,14,30,.85) 75%); border-color: #f7931a; box-shadow: 0 0 40px -12px #f7931a; }
+.f-nexts .f-next.back .fn-k { color: #ffc27a; }
+.f-nexts .f-next.back .fn-go { color: #ffd3a0; }
